@@ -38,7 +38,7 @@ public class BikeController {
         service.addBike(bike,owner_id);
     }
 
-    //GET All Bike controller-----
+    //GET All Bike controller---
     @GetMapping("/get-All-bike")
     public List<Bike> getBikeController() {
         return service.getAllBike();
