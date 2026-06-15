@@ -4,6 +4,7 @@ import com.ducat.SpringBoot20.Model.Bike;
 import com.ducat.SpringBoot20.Model.Owner;
 import com.ducat.SpringBoot20.Repository.BikeRepository;
 import com.ducat.SpringBoot20.Repository.OwnerRepository;
+import com.ducat.SpringBoot20.dto.BikeDTO;
 
 import java.util.*;
 
@@ -26,11 +27,20 @@ public class BikeService {
     }
 
      // }
-     public void addBike(Bike bike,int owner_id){
+    //  public void addBike(Bike bike,int owner_id){
+    //     //find the owner by id --> 
+    //     Optional<Owner> box=ownerRepository.findById(owner_id);//
+    //     if(box.isPresent()){
+    //         Owner saveOwnerObject=box.get();
+    //         bike.setOwner(saveOwnerObject);
+    //         bikeRepository.save(bike);
+    //     }
+     public void addBike(BikeDTO bikeDTO,int owner_id){
         //find the owner by id --> 
         Optional<Owner> box=ownerRepository.findById(owner_id);//
         if(box.isPresent()){
             Owner saveOwnerObject=box.get();
+            Bike bike = getBikeFromDto(bikeDTO);
             bike.setOwner(saveOwnerObject);
             bikeRepository.save(bike);
         }
@@ -76,6 +86,15 @@ public class BikeService {
         }
         return false;
 
+    }
+
+    public static Bike getBikeFromDto(BikeDTO bikeDTO){
+        Bike obj = new Bike();
+        obj.setBikeModel(bikeDTO.getBikeModel());
+        obj.setBikeName((bikeDTO.getBikeName());
+        obj.setPrice(bikeDTO.getPrice());
+        obj.setColor(bikeDTO.getColor());
+        return obj;
     }
     // }
     // public Bike getSpecificBike(String bikeModel){
